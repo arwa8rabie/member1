@@ -1,6 +1,6 @@
-# -------------------------------------------------
+
 # Task 4 – Central Risk Scoring Engine (N4)
-# -------------------------------------------------
+
 import json
 from urllib.parse import urlparse
 
@@ -9,9 +9,9 @@ from n2_geolocation import analyze_geolocation
 from n3_blacklist_checker import run_blacklist_scan
 
 
-# -------------------------
+
 # Extract domain from URL
-# -------------------------
+
 def extract_domain(url):
     """
     Converts full URL (https://example.com/path) → example.com
@@ -21,9 +21,9 @@ def extract_domain(url):
     return parsed.hostname or url
 
 
-# -------------------------
+
 # Risk Level Classification
-# -------------------------
+
 def classify_risk(score):
     if score >= 70:
         return "HIGH"
@@ -32,17 +32,17 @@ def classify_risk(score):
     return "LOW"
 
 
-# -------------------------
+
 # Central Risk Score
-# -------------------------
+
 def calculate_risk_score(n1_result, n2_result, n3_result):
     """Calculate central risk score (0–100) based on N1 + N2 + N3 indicators."""
 
     score = 0
 
-    # -----------------------------
+  
     # N1 Indicators (Whois / DNS)
-    # -----------------------------
+    
     if n1_result.get("recent_domain"):
         score += 15
 
@@ -56,9 +56,9 @@ def calculate_risk_score(n1_result, n2_result, n3_result):
     if n1_result.get("has_mx_record") is False:
         score += 5
 
-    # -----------------------------
+    
     # N2 Indicators (Geo / Hosting)
-    # -----------------------------
+    
     if n2_result.get("analysis_status") == "failed":
         score += 10  # unreachable or suspicious hosting
 
@@ -74,9 +74,9 @@ def calculate_risk_score(n1_result, n2_result, n3_result):
         if unusual_ports:
             score += min(len(unusual_ports) * 2, 10)
 
-    # -----------------------------
+    
     # N3 Indicators (Blacklists)
-    # -----------------------------
+    
     vt = n3_result.get("virustotal", {})
     if vt.get("malicious"):
         score += 20
@@ -95,9 +95,9 @@ def calculate_risk_score(n1_result, n2_result, n3_result):
     return min(score, 100)
 
 
-# -------------------------
+
 # Main Orchestration
-# -------------------------
+
 def run_full_analysis(url):
     """Run all scanners and return structured report"""
 
@@ -127,9 +127,8 @@ def run_full_analysis(url):
     }
 
 
-# -------------------------
 # Main Entry
-# -------------------------
+
 if __name__ == "__main__":
     print("=== N4 - Central Risk Scoring Engine ===")
     url = input("Enter FULL URL (including http/https): ").strip()

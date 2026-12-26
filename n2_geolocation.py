@@ -7,9 +7,9 @@ UNUSUAL_PORTS = [21, 23, 8080, 8888, 2082, 2083, 2086, 2087, 2095, 2096]
 
 KNOWN_CDNS = ["cloudflare", "akamai", "fastly", "cloudfront"]
 
-# -----------------------------
+
 # Resolve Domain to IP
-# -----------------------------
+
 def resolve_ip(domain):
     try:
         answers = dns.resolver.resolve(domain, "A")
@@ -17,9 +17,9 @@ def resolve_ip(domain):
     except:
         return None
 
-# -----------------------------
+
 # Geolocate IP
-# -----------------------------
+
 def geolocate_ip(ip):
     try:
         url = f"http://ip-api.com/json/{ip}"
@@ -28,9 +28,8 @@ def geolocate_ip(ip):
     except:
         return None
 
-# -----------------------------
 # Scan Unusual Ports
-# -----------------------------
+
 def scan_unusual_ports(ip):
     open_ports = []
     for port in UNUSUAL_PORTS:
@@ -45,9 +44,9 @@ def scan_unusual_ports(ip):
             sock.close()
     return open_ports
 
-# -----------------------------
+
 # Main Analyzer
-# -----------------------------
+
 def analyze_geolocation(domain):
     ip = resolve_ip(domain)
     if not ip:

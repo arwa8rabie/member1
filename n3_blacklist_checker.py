@@ -4,9 +4,9 @@ import base64
 from urllib.parse import urlparse
 from dotenv import load_dotenv
 
-# ---------------------------------
+
 # Load environment variables
-# ---------------------------------
+
 load_dotenv()
 
 VT_API_KEY = os.getenv("VT_API_KEY")
@@ -23,16 +23,15 @@ if not VT_API_KEY or not GSB_API_KEY or not OTX_API_KEY:
 # Production systems should implement caching
 # and request throttling to avoid quota exhaustion.
 
-# ---------------------------------
+
 # Extract domain from URL
-# ---------------------------------
+
 def extract_domain(url):
     parsed = urlparse(url)
     return parsed.hostname
 
-# ---------------------------------
 # VirusTotal URL Check
-# ---------------------------------
+
 def check_virustotal_url(url):
     try:
         encoded_url = base64.urlsafe_b64encode(url.encode()).decode().strip("=")
@@ -53,9 +52,9 @@ def check_virustotal_url(url):
             "error": str(e)
         }
 
-# ---------------------------------
+
 # Google Safe Browsing Check
-# ---------------------------------
+
 def check_google_safe_browsing(url):
     api_url = (
         "https://safebrowsing.googleapis.com/v4/"
@@ -91,9 +90,9 @@ def check_google_safe_browsing(url):
             "error": str(e)
         }
 
-# ---------------------------------
+
 # AlienVault OTX Domain Check
-# ---------------------------------
+
 def check_otx(domain):
     try:
         url = f"https://otx.alienvault.com/api/v1/indicators/domain/{domain}/general"
@@ -112,9 +111,8 @@ def check_otx(domain):
             "error": str(e)
         }
 
-# ---------------------------------
 # Unified Blacklist Scan
-# ---------------------------------
+
 def run_blacklist_scan(url):
     domain = extract_domain(url)
 
@@ -126,9 +124,8 @@ def run_blacklist_scan(url):
         "otx": check_otx(domain)
     }
 
-# ---------------------------------
 # Main Entry (Testing)
-# ---------------------------------
+
 if __name__ == "__main__":
     import json
 

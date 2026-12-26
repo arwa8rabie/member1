@@ -10,9 +10,9 @@ DYNAMIC_DNS_PROVIDERS = [
     "hopto", "zapto", "changeip", "myftp"
 ]
 
-# -----------------------------
+
 # WHOIS Lookup
-# -----------------------------
+
 def get_whois(domain):
     try:
         data = pythonwhois.whois(domain)
@@ -20,9 +20,9 @@ def get_whois(domain):
     except:
         return {}
 
-# -----------------------------
+
 # DNS Records (A, MX, NS)
-# -----------------------------
+
 def get_dns_records(domain):
     resolver = dns.resolver.Resolver()
     results = {}
@@ -37,9 +37,9 @@ def get_dns_records(domain):
             results[rtype] = []
     return results
 
-# -----------------------------
+
 # Domain Age Calculation
-# -----------------------------
+
 def get_domain_age(whois_data):
     creation_date = whois_data.get("creation_date")
     if not creation_date:
@@ -61,9 +61,9 @@ def get_domain_age(whois_data):
     except:
         return None
 
-# -----------------------------
+
 # Detect Dynamic DNS
-# -----------------------------
+
 def detect_dynamic_dns(domain):
     extracted = tldextract.extract(domain)
     sub = extracted.subdomain.lower()
@@ -74,9 +74,9 @@ def detect_dynamic_dns(domain):
             return True
     return False
 
-# -----------------------------
+
 # TTL Analysis (Age-aware)
-# -----------------------------
+
 def analyze_ttl(dns_records, domain_age_days):
     ttls = [record["ttl"] for rtype in dns_records for record in dns_records[rtype]]
 
@@ -103,9 +103,9 @@ def analyze_ttl(dns_records, domain_age_days):
         "is_suspicious_ttl": suspicious
     }
 
-# -----------------------------
+
 # Main Analyzer
-# -----------------------------
+
 def n1_analyze(domain):
     who = get_whois(domain)
     dns_records = get_dns_records(domain)
